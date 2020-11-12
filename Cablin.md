@@ -6,7 +6,7 @@ It should be easy to parse and easy to edit by GUI.
 
 ## Small Cablin example in YAML
 
-The code shown below is **Hello world** script of Cablin.
+The code shown below is the **Hello World** script of Cablin.
 
 ```yaml
 - import: io
