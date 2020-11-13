@@ -12,7 +12,7 @@ Cablin provides 5 types:
 
 ## Module
 
-A module will be the set of:
+A module will be a sequence of:
 
 - definition of module-variables
 - definition functions
@@ -22,17 +22,25 @@ A module will be the set of:
 - <function def/var def/import>
 - <function def/var def/import>
 - <function def/var def/import>
+# ...
 ```
 
 ## Import
 
-Import a user package or **builtin package**
+Import a user module or **builtin module**
 
 ```yaml
-import: <package name>
+import: <module name>
 ```
 
 ## Function Definition
+
+Function definition requires:
+
+- `name`: An identifier to be its name.
+- `params`: List of parameters
+- `body`: Function's body a sequence of commands. When calling this function,
+  the interpreter will execute commands sequentially.
 
 ```yaml
 func:
@@ -51,13 +59,20 @@ func:
 
 ## Expression
 
+The interpreter will calculate expression and get a value.
+Here are types of expression.
+
 ### Get variable
+
+Get a variable's value. 
 
 ```yaml
 get: <variable name>
 ```
 
 ### Constant
+
+Use a constant straight forwardly.
 
 ```yaml
 const:
@@ -67,6 +82,8 @@ const:
 
 ### Function call
 
+Use the result of function call.
+
 ```yaml
 <same as function call command>
 ```
@@ -74,6 +91,16 @@ const:
 ## Command
 
 ### Variable Definition
+
+To define a variable, we need:
+
+- `name`: A identifier for its name
+- `type`: Name of its type
+- `default_value`: Default value
+
+When this command occur in module scope, it will define a module variable (global varibale), which is visible to all the function.
+
+When this command use in a function, it will define a local variable.
 
 ```yaml
 var:
@@ -84,6 +111,8 @@ var:
 
 ### Variable Assignment
 
+Variable assignment will assign the calculate result of source expression to target variable.
+
 ```yaml
 assign:
   target: <variable name>
@@ -93,21 +122,25 @@ assign:
 
 ### Function Call
 
+Function call will call a function by calculate result of list of expressions.
+
 ```yaml
 call:
   name: <function name>
-  params: # list of expr
-    - <expr_1>
-    - <expr_2>
+  params: # list of expresssion
+    - <expression_1>
+    - <expression_2>
     # ...
 ```
 
 ### If
 
+**If** calculate result of expression is `true`, the interpreter will execute the command sequence in `then`, otherwise in `else`.
+
 ```yaml
 if:
   condition:
-    <expr>
+    <expression>
   then: # list of command
     - <command_1>
     - <command_2>
@@ -120,10 +153,16 @@ if:
 
 ### While
 
+While command provides loop-logic.
+
+Before entering a while loop, the interpreter will calculate the condition. If it's true, the interpreter will execute the command sequence in `body`, otherwise no execution.
+
+The body will be executed again and again until the condition become false.
+
 ```yaml
 while:
   condition:
-    <expr>
+    <expression>
   body: # list of command
     - <command_1>
     - <command_2>
@@ -132,12 +171,18 @@ while:
 
 ### Countinue/Break
 
+**Continue** and **Break** are flow control commands for While command. Both of them will affect the nearest While command.
+
+**Continue** will jump to next cycles, While **Break** will jump out of the While command.
+
 ```yaml
 continue:
 break:
 ```
 
 ### Block
+
+Create a scope for variables.
 
 ```yaml
 block:
@@ -147,6 +192,8 @@ block:
 ```
 
 ### Return
+
+Return the calculate result of an expression in a function.
 
 ```yaml
 return:
