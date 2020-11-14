@@ -1,5 +1,13 @@
 # Spec of Cablin
 
+## Notation
+
+The **code** is specified using the YAML.
+
+## Identifier
+
+An identifier can contain any char **in the current version**. However, there will be more restrictions in the future version.
+
 ## Value and Type
 
 Cablin provides 5 types:
@@ -59,8 +67,8 @@ func:
 
 ## Expression
 
-The interpreter will calculate expression and get a value.
-Here are types of expression.
+The interpreter will calculate the expression and get a value.
+Here are the types of expression.
 
 ### Get variable
 
@@ -72,7 +80,7 @@ get: <variable name>
 
 ### Constant
 
-Use a constant straight forwardly.
+Use a constant straightforwardly.
 
 ```yaml
 const:
@@ -82,7 +90,7 @@ const:
 
 ### Function call
 
-Use the result of function call.
+Use the result of the function call.
 
 ```yaml
 <same as function call command>
@@ -98,7 +106,7 @@ To define a variable, we need:
 - `type`: Name of its type
 - `default_value`: Default value
 
-When this command occur in module scope, it will define a module variable (global varibale), which is visible to all the function.
+When this command occur in module scope, it will define a module variable (global variable), which is visible to all the function.
 
 When this command use in a function, it will define a local variable.
 
@@ -122,7 +130,7 @@ assign:
 
 ### Function Call
 
-Function call will call a function by calculate result of list of expressions.
+Function call will call a function by calculating the result of a list of expressions.
 
 ```yaml
 call:
@@ -135,7 +143,7 @@ call:
 
 ### If
 
-**If** calculate result of expression is `true`, the interpreter will execute the command sequence in `then`, otherwise in `else`.
+**If** calculate the result of the expression is `true`, the interpreter will execute the command sequence in `then`, otherwise in `else`.
 
 ```yaml
 if:
@@ -171,9 +179,9 @@ while:
 
 ### Countinue/Break
 
-**Continue** and **Break** are flow control commands for While command. Both of them will affect the nearest While command.
+**Continue** and **Break** are flow control commands for the While command. Both of them will affect the nearest While command.
 
-**Continue** will jump to next cycles, While **Break** will jump out of the While command.
+**Continue** will jump to the next cycles, While **Break** will jump out of the While command.
 
 ```yaml
 continue:
