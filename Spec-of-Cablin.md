@@ -18,11 +18,11 @@ Cablin provides 5 types:
 * Boolean
 * String
 
-## Module
+## Package
 
-A module will be a sequence of:
+A package will be a sequence of:
 
-- definition of module-variables
+- definition of package-variables
 - definition functions
 - import
 
@@ -35,10 +35,10 @@ A module will be a sequence of:
 
 ## Import
 
-Import a user module or **builtin module**
+Import a user package or **builtin package**
 
 ```yaml
-import: <module name>
+import: <package name>
 ```
 
 ## Function Definition
@@ -80,7 +80,7 @@ get: <variable name>
 
 ### Constant
 
-Use a constant straightforwardly.
+Use constant straightforwardly.
 
 ```yaml
 const:
@@ -106,9 +106,9 @@ To define a variable, we need:
 - `type`: Name of its type
 - `default_value`: Default value
 
-When this command occur in module scope, it will define a module variable (global variable), which is visible to all the function.
+When this command occurs in package scope, it will define a package variable (global variable), which is visible to all the functions.
 
-When this command use in a function, it will define a local variable.
+When this command used in a function, it will define a local variable.
 
 ```yaml
 var:
@@ -119,7 +119,7 @@ var:
 
 ### Variable Assignment
 
-Variable assignment will assign the calculate result of source expression to target variable.
+The variable assignment will assign the calculated result of source expression to the target variable.
 
 ```yaml
 assign:
@@ -130,7 +130,7 @@ assign:
 
 ### Function Call
 
-Function call will call a function by calculating the result of a list of expressions.
+The function call will call a function by calculating the result of a list of expressions.
 
 ```yaml
 call:
@@ -201,7 +201,7 @@ block:
 
 ### Return
 
-Return the calculate result of an expression in a function.
+Return the calculated result of an expression in a function.
 
 ```yaml
 return:
