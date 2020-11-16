@@ -25,7 +25,7 @@ The code shown below is the **Hello World** script of Cablin.
 ## Demonstration of the example
 
 ```yaml
-# Import io module, because we need `io::print` function.
+# Import io package, because we need `io::print` function.
 - import: io
 
 # Declare the main function.
@@ -36,7 +36,7 @@ The code shown below is the **Hello World** script of Cablin.
     # Body is a list of "command"
     body:
     
-      # Call a function which named "print" in io module
+      # Call a function which named "print" in io package
       - call:
           name: io::print
           
@@ -53,8 +53,8 @@ The code shown below is the **Hello World** script of Cablin.
 * Variable definition and assignment
 * If-then-else
 * While loop
-* Module and Function call
+* Package and Function call
 * Define a function
-* Make a module
+* Make a package
 * Local variables and the scope
-* Global variables (module variables)
+* Global variables (package variables)
